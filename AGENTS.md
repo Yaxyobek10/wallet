@@ -1,13 +1,13 @@
 # Agent guide
 
-Project conventions live in `.claude/skills/*/SKILL.md`, one file per area
-(architecture, wallet domain, Prisma, NestJS, GraphQL, Docker, testing,
-commits, decisions). Before changing code in an area, read the matching
-skill and follow it, so the codebase stays consistent no matter who or what
-wrote a given part.
+Remaining conventions live in `.claude/skills/*/SKILL.md` (Prisma, commits,
+decisions). The reasoning behind the architecture is in `DECISIONS.md`.
 
-- TypeScript strict mode, no `any`.
-- Code, comments and docs in English.
-- `npm run lint` and `npm test` must pass before a commit.
+- TypeScript, no `any`. Code, comments and docs in English.
+- `npm run lint` must pass. `npm test` runs end-to-end checks against a
+  running stack (`make up background=yes`) and must pass on a fresh database.
+- Money is exact: `NUMERIC(18, 2)` in the database, aggregated in SQL.
+- Concurrency is handled in PostgreSQL (row locks), never in process memory:
+  the app runs as two replicas behind round-robin nginx.
 - Design decisions are logged in `DECISIONS.md` following the `decisions`
   skill; the rationale in it belongs to the owner.
